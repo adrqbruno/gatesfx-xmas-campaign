@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/certta-design-system-09ff5a7d-d0fc-4da5-874f-a390f1e32f8e/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/certta-design-system-09ff5a7d-d0fc-4da5-874f-a390f1e32f8e/tokens/colors.css">
+<link rel="stylesheet" href="_ds/certta-design-system-09ff5a7d-d0fc-4da5-874f-a390f1e32f8e/tokens/typography.css">
+<link rel="stylesheet" href="_ds/certta-design-system-09ff5a7d-d0fc-4da5-874f-a390f1e32f8e/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/certta-design-system-09ff5a7d-d0fc-4da5-874f-a390f1e32f8e/styles.css">
+<script src="_ds/certta-design-system-09ff5a7d-d0fc-4da5-874f-a390f1e32f8e/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:#0A0D14;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#fff;text-decoration:none}a:hover{color:#00F2A1}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--neutral-bg-deep)">
+
+<!-- Preview control bar -->
+<div style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:10px 24px;background:var(--neutral-bg-surface);border-bottom:1px solid var(--neutral-border)">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="width:8px;height:8px;border-radius:999px;background:var(--brand-primary);box-shadow:0 0 10px rgba(0,242,161,.6)"></span>
+    <span style="font:600 12px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)">Ad preview · GatesFX Christmas</span>
+  </div>
+  <div style="display:flex;gap:4px;padding:3px;background:var(--neutral-bg-deep);border:1px solid var(--neutral-border);border-radius:8px">
+    <sc-for list="{{ campaigns }}" as="c" hint-placeholder-count="5">
+      <button onClick="{{ c.pick }}" style="border:0;cursor:pointer;padding:6px 12px;border-radius:6px;font:500 13px/1 Inter;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+    </sc-for>
+  </div>
+  <div style="display:flex;gap:4px;padding:3px;background:var(--neutral-bg-deep);border:1px solid var(--neutral-border);border-radius:8px">
+    <sc-for list="{{ views }}" as="v" hint-placeholder-count="2">
+      <button onClick="{{ v.pick }}" style="border:0;cursor:pointer;padding:6px 12px;border-radius:6px;font:500 13px/1 Inter;background:{{ v.bg }};color:{{ v.fg }}">{{ v.label }}</button>
+    </sc-for>
+  </div>
+  <div style="margin-left:auto">
+    <x-import component-from-global-scope="CerttaDesignSystem_09ff5a.Button" variant="secondary" size="sm" on-click="{{ replay }}" hint-size="96px,32px">Replay ads</x-import>
+  </div>
+</div>
+
+<!-- ============ DESKTOP ============ -->
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+<div style="width:1240px;box-sizing:border-box;margin:0 auto;padding:0 24px;zoom:{{ zoom }}">
+
+  <!-- Leaderboard 728x90 -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0 18px">
+    <span style="font:500 10px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Advertisement</span>
+    <iframe src="{{ ad.lb }}" width="728" height="90" scrolling="no" style="border:0;display:block;width:728px;height:90px;background:#02081c"></iframe>
+  </div>
+
+  <!-- Masthead -->
+  <header style="display:flex;align-items:center;gap:32px;padding:18px 0;border-top:1px solid var(--neutral-border);border-bottom:1px solid var(--neutral-border)">
+    <div style="display:flex;align-items:baseline;gap:2px">
+      <span style="font:800 26px/1 'Plus Jakarta Sans';letter-spacing:-.03em">Ledgerline</span>
+      <span style="width:7px;height:7px;border-radius:2px;background:var(--brand-primary)"></span>
+    </div>
+    <nav style="display:flex;gap:22px;flex-wrap:wrap">
+      <a href="#" style="font:600 14px/1 Inter;color:#fff">Markets</a>
+      <a href="#" style="font:500 14px/1 Inter;color:var(--text-secondary)">Forex</a>
+      <a href="#" style="font:500 14px/1 Inter;color:var(--text-secondary)">Commodities</a>
+      <a href="#" style="font:500 14px/1 Inter;color:var(--text-secondary)">Crypto</a>
+      <a href="#" style="font:500 14px/1 Inter;color:var(--text-secondary)">Economy</a>
+      <a href="#" style="font:500 14px/1 Inter;color:var(--text-secondary)">Opinion</a>
+    </nav>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+      <x-import component-from-global-scope="CerttaDesignSystem_09ff5a.Button" variant="ghost" size="sm" hint-size="64px,32px">Sign in</x-import>
+      <x-import component-from-global-scope="CerttaDesignSystem_09ff5a.Button" variant="primary" size="sm" hint-size="96px,32px">Subscribe</x-import>
+    </div>
+  </header>
+
+  <!-- Ticker -->
+  <div style="display:flex;gap:28px;overflow:hidden;padding:12px 0;border-bottom:1px solid var(--neutral-border)">
+    <sc-for list="{{ tickers }}" as="t" hint-placeholder-count="7">
+      <div style="display:flex;gap:8px;align-items:baseline;white-space:nowrap;font:500 13px/1 Inter">
+        <span style="color:var(--text-secondary)">{{ t.sym }}</span>
+        <span style="font-variant-numeric:tabular-nums">{{ t.px }}</span>
+        <span style="color:{{ t.color }};font-variant-numeric:tabular-nums">{{ t.chg }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- Billboard 970x250 -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 0">
+    <span style="font:500 10px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Advertisement</span>
+    <iframe src="{{ ad.bb }}" width="970" height="250" scrolling="no" style="border:0;display:block;width:970px;height:250px;background:#02081c"></iframe>
+  </div>
+
+  <!-- 3-column body -->
+  <div style="display:grid;grid-template-columns:160px minmax(0,1fr) 300px;gap:32px;align-items:start;padding-bottom:64px">
+
+    <!-- Skyscraper 160x600 -->
+    <aside style="position:sticky;top:76px;display:flex;flex-direction:column;gap:6px">
+      <span style="font:500 10px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Advertisement</span>
+      <iframe src="{{ ad.sky }}" width="160" height="600" scrolling="no" style="border:0;display:block;width:160px;height:600px;background:#02081c"></iframe>
+    </aside>
+
+    <!-- Article -->
+    <main style="min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <x-import component-from-global-scope="CerttaDesignSystem_09ff5a.Badge" tone="success" dot="{{ true }}" hint-size="56px,22px">Live</x-import>
+        <span style="font:600 12px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)">Forex · Central banks</span>
+      </div>
+      <h1 style="margin:0;font:800 42px/1.12 'Plus Jakarta Sans';letter-spacing:-.025em;text-wrap:balance">Euro steadies near 1.08 as traders price a slower path for December cuts</h1>
+      <p style="margin:0;font:400 19px/1.55 Inter;color:var(--text-secondary);text-wrap:pretty">Dollar strength fades into the year-end lull while thin holiday liquidity keeps intraday ranges wide across the majors.</p>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--neutral-border);border-bottom:1px solid var(--neutral-border)">
+        <span style="width:36px;height:36px;border-radius:999px;background:var(--neutral-bg-elevated);border:1px solid var(--neutral-border);display:grid;place-items:center;font:600 13px/1 Inter;color:var(--text-secondary)">MR</span>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font:600 14px/1 Inter">Marta Reyes</span>
+          <span style="font:400 13px/1 Inter;color:var(--text-muted)">Senior markets reporter · Dec 9, 2026 · 6 min read</span>
+        </div>
+      </div>
+
+      <!-- Key levels card -->
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--neutral-bg-card);border:1px solid var(--neutral-border);border-radius:16px;overflow:hidden">
+        <sc-for list="{{ levels }}" as="l" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-right:1px solid var(--neutral-border)">
+            <span style="font:600 11px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)">{{ l.k }}</span>
+            <span style="font:700 22px/1 'Plus Jakarta Sans';font-variant-numeric:tabular-nums">{{ l.v }}</span>
+            <span style="font:500 12px/1 Inter;color:{{ l.color }}">{{ l.n }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px;font:400 17px/1.7 Inter;color:#D5DAE3;max-width:680px">
+        <p style="margin:0;text-wrap:pretty">EUR/USD held a tight band through the European session on Tuesday, with the pair drifting between 1.0810 and 1.0865 as investors weighed softer US services data against still-sticky core inflation in the euro area.</p>
+        <p style="margin:0;text-wrap:pretty">Rate futures now imply roughly a 60% chance of a 25-basis-point cut at the Federal Reserve's final meeting of the year, down from near-certainty a fortnight ago. That repricing has removed some of the dollar's downside momentum, but not enough to push the euro back below its 100-day average.</p>
+        <h2 style="margin:8px 0 0;font:700 24px/1.3 'Plus Jakarta Sans';letter-spacing:-.015em;color:#fff">Holiday liquidity is the wildcard</h2>
+        <p style="margin:0;text-wrap:pretty">Desks in London and New York expect volumes to thin sharply from mid-December. Historically, that has produced outsized moves on second-tier data releases, and several strategists flagged the risk of stop-runs around round-number levels.</p>
+        <p style="margin:0;text-wrap:pretty">“The pair is coiled,” said one Frankfurt-based FX strategist. “Positioning is light, conviction is light, and that usually means the first decent headline after the Fed sets the tone into January.”</p>
+      </div>
+
+      <!-- Native widget -->
+      <section style="display:flex;flex-direction:column;gap:16px;margin-top:24px;padding-top:24px;border-top:1px solid var(--neutral-border)">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font:700 18px/1 'Plus Jakarta Sans'">You may also like</span>
+          <span style="font:500 11px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)">Sponsored links</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+          <sc-for list="{{ natives }}" as="n" hint-placeholder-count="6">
+            <a href="#" style="display:flex;flex-direction:column;gap:8px;color:#fff">
+              <div style="aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:var(--neutral-bg-card)">
+                <img src="{{ n.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></img>
+              </div>
+              <span style="font:600 15px/1.35 'Plus Jakarta Sans';text-wrap:pretty">{{ n.title }}</span>
+              <span style="font:400 13px/1.4 Inter;color:var(--text-secondary)">{{ n.desc }}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;font:500 12px/1 Inter;color:var(--text-muted)">
+                <span>{{ n.brand }}</span>
+                <span style="padding:5px 10px;border:1px solid var(--neutral-border);border-radius:6px;color:var(--text-secondary)">{{ n.cta }}</span>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right rail -->
+    <aside style="display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font:500 10px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Advertisement</span>
+        <iframe src="{{ ad.mpu }}" width="300" height="250" scrolling="no" style="border:0;display:block;width:300px;height:250px;background:#02081c"></iframe>
+      </div>
+      <div style="background:var(--neutral-bg-card);border:1px solid var(--neutral-border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <span style="font:600 11px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)">Most read</span>
+        <sc-for list="{{ mostRead }}" as="m" hint-placeholder-count="4">
+          <a href="#" style="display:grid;grid-template-columns:24px 1fr;gap:10px;font:500 14px/1.4 Inter;color:#fff">
+            <span style="font:700 16px/1.2 'Plus Jakarta Sans';color:var(--text-muted)">{{ m.n }}</span>
+            <span>{{ m.t }}</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="position:sticky;top:76px;display:flex;flex-direction:column;gap:6px">
+        <span style="font:500 10px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Advertisement</span>
+        <iframe src="{{ ad.hp }}" width="300" height="600" scrolling="no" style="border:0;display:block;width:300px;height:600px;background:#02081c"></iframe>
+      </div>
+    </aside>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ MOBILE ============ -->
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;justify-content:center;padding:40px 16px 64px">
+  <div style="width:390px;height:800px;border-radius:40px;border:10px solid #1B212F;box-shadow:0 0 0 1px var(--neutral-border);overflow:hidden;background:var(--neutral-bg-deep);position:relative">
+    <div style="height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid var(--neutral-border)">
+        <div style="display:flex;align-items:baseline;gap:2px">
+          <span style="font:800 21px/1 'Plus Jakarta Sans';letter-spacing:-.03em">Ledgerline</span>
+          <span style="width:6px;height:6px;border-radius:2px;background:var(--brand-primary)"></span>
+        </div>
+        <x-import component-from-global-scope="CerttaDesignSystem_09ff5a.Button" variant="primary" size="sm" hint-size="88px,32px">Subscribe</x-import>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0">
+        <span style="font:500 9px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Advertisement</span>
+        <iframe src="{{ ad.mob }}" width="320" height="50" scrolling="no" style="border:0;display:block;width:320px;height:50px;background:#02081c"></iframe>
+      </div>
+      <div style="padding:8px 16px 0;display:flex;flex-direction:column;gap:14px">
+        <span style="font:600 11px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)">Forex · Central banks</span>
+        <h1 style="margin:0;font:800 26px/1.18 'Plus Jakarta Sans';letter-spacing:-.02em">Euro steadies near 1.08 as traders price a slower path for December cuts</h1>
+        <span style="font:400 12px/1 Inter;color:var(--text-muted)">Marta Reyes · Dec 9, 2026</span>
+        <p style="margin:0;font:400 16px/1.65 Inter;color:#D5DAE3">EUR/USD held a tight band through the European session on Tuesday, drifting between 1.0810 and 1.0865 as investors weighed softer US services data against sticky core inflation.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 0;margin:16px 0;background:var(--neutral-bg-surface);border-top:1px solid var(--neutral-border);border-bottom:1px solid var(--neutral-border)">
+        <span style="font:500 9px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Advertisement</span>
+        <iframe src="{{ ad.mobMpu }}" width="300" height="250" scrolling="no" style="border:0;display:block;width:300px;height:250px;background:#02081c"></iframe>
+      </div>
+      <div style="padding:0 16px;display:flex;flex-direction:column;gap:14px">
+        <p style="margin:0;font:400 16px/1.65 Inter;color:#D5DAE3">Rate futures now imply roughly a 60% chance of a 25bp cut at the Fed's final meeting of the year, down from near-certainty a fortnight ago.</p>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:16px;border-top:1px solid var(--neutral-border)">
+          <span style="font:700 16px/1 'Plus Jakarta Sans'">You may also like</span>
+          <span style="font:500 10px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)">Sponsored</span>
+        </div>
+        <sc-for list="{{ natives }}" as="n" hint-placeholder-count="6">
+          <a href="#" style="display:grid;grid-template-columns:120px 1fr;gap:12px;color:#fff">
+            <div style="aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:var(--neutral-bg-card)">
+              <img src="{{ n.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></img>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span style="font:600 13px/1.35 'Plus Jakarta Sans'">{{ n.title }}</span>
+              <span style="font:500 11px/1 Inter;color:var(--text-muted)">{{ n.brand }}</span>
+            </div>
+          </a>
+        </sc-for>
+        <div style="height:70px"></div>
+      </div>
+    </div>
+    <!-- Sticky adhesion -->
+    <div style="position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:6px 0;background:rgba(10,13,20,.96);border-top:1px solid var(--neutral-border)">
+      <iframe src="{{ ad.mobAdh }}" width="320" height="50" scrolling="no" style="border:0;display:block;width:320px;height:50px;background:#02081c"></iframe>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;campaign&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;community&quot;,&quot;prizes&quot;,&quot;rolex&quot;,&quot;vault&quot;,&quot;mixed&quot;],&quot;default&quot;:&quot;community&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;view&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desktop&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;desktop&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { campaign: null, view: null, nonce: 0, vw: typeof window !== 'undefined' ? window.innerWidth : 1240 };
+  componentDidMount() { this.onResize = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onResize); this.onResize(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const campaign = this.state.campaign ?? this.props.campaign ?? 'community';
+    const view = this.state.view ?? this.props.view ?? 'desktop';
+    const n = this.state.nonce;
+    const mixed = { lb: 'community', bb: 'vault', sky: 'rolex', mpu: 'prizes', hp: 'vault', mob: 'community', mobMpu: 'rolex', mobAdh: 'prizes' };
+    const sizes = { lb: '728x90', bb: '970x250', sky: '160x600', mpu: '300x250', hp: '300x600', mob: '320x50', mobMpu: '300x250', mobAdh: '320x50' };
+    const ad = {};
+    for (const k in sizes) {
+      const c = campaign === 'mixed' ? mixed[k] : campaign;
+      ad[k] = `ads/gatesfx_${c}_${sizes[k]}/index.html?r=${n}`;
+    }
+    const on = { bg: 'var(--neutral-bg-elevated)', fg: '#fff' }, off = { bg: 'transparent', fg: 'var(--text-secondary)' };
+    const campaigns = [['community','Community'],['prizes','Prizes'],['rolex','Rolex'],['vault','Vault'],['mixed','Mixed']]
+      .map(([id,label]) => ({ label, ...(campaign === id ? on : off), pick: () => this.setState({ campaign: id }) }));
+    const views = [['desktop','Desktop'],['mobile','Mobile']]
+      .map(([id,label]) => ({ label, ...(view === id ? on : off), pick: () => this.setState({ view: id }) }));
+    const up = 'var(--brand-primary)', dn = 'var(--feedback-error)';
+    const tickers = [
+      ['EUR/USD','1.0842','+0.12%',up],['GBP/USD','1.2718','-0.08%',dn],['USD/JPY','149.36','+0.21%',up],
+      ['XAU/USD','2,412.60','+0.64%',up],['US500','5,987.4','-0.15%',dn],['BTC/USD','97,214','+1.42%',up],['WTI','71.08','-0.53%',dn]
+    ].map(([sym,px,chg,color]) => ({ sym, px, chg, color }));
+    const levels = [
+      ['EUR/USD','1.0842','+0.12% today',up],['Resistance','1.0900','Nov 28 high','var(--text-secondary)'],
+      ['Support','1.0795','100-day avg','var(--text-secondary)'],['Fed cut odds','60%','-34 pts in 2 wks',dn]
+    ].map(([k,v,nn,color]) => ({ k, v, n: nn, color }));
+    const p = 'uploads/GatesFX_Taboola_native_v2/';
+    const natives = [
+      ['gatesfx_taboola_tesla_night_1200x800.jpg','Win a Tesla Model 3 This Christmas: Inside the GatesFX Vault Giveaway','Christmas Vault Giveaway. Grand Finale on Dec 23. T&Cs apply.','Learn More'],
+      ['gatesfx_taboola_ps5_1200x800.jpg','Win Insane Prizes This Christmas: PS5, iPhone 17 Pro, MacBook Air and More','Rolex, PS5, iPhone 17 Pro, MacBook Air and more. T&Cs apply.','Learn More'],
+      ['gatesfx_taboola_community_a_1200x800.jpg','Join a Live Trading Community With Daily Market Analysis and Trade Ideas','Daily analysis, trade ideas and live discussion.','Join Now'],
+      ['gatesfx_taboola_rolex_1200x800.jpg','Would You Trade for a Chance to Win a Rolex? Inside the GatesFX Giveaway','Trade this December for a chance to win. T&Cs apply.','Learn More'],
+      ['gatesfx_taboola_tesla_trees_1200x800.jpg',"A Brand New Tesla Model 3 Is Waiting in the Vault. Here's How to Enter",'Christmas Vault Giveaway. Grand Finale on Dec 23. T&Cs apply.','Learn More'],
+      ['gatesfx_taboola_community_b_1200x800.jpg','Meet the Traders Behind the GatesFX Live Community','Daily analysis, trade ideas and live discussion.','Join Now']
+    ].map(([f,title,desc,cta]) => ({ img: p + f, title, desc, cta, brand: 'GatesFX' }));
+    const mostRead = [
+      'Gold extends record run as real yields slip','Yen weakens past 149 ahead of BoJ minutes',
+      'Oil slides on surprise US inventory build','What thin December liquidity means for FX traders'
+    ].map((t,i) => ({ n: String(i + 1), t }));
+    return {
+      zoom: Math.min(1, this.state.vw / 1240),
+      ad, campaigns, views, tickers, levels, natives, mostRead,
+      isDesktop: view === 'desktop', isMobile: view === 'mobile',
+      replay: () => this.setState(s => ({ nonce: s.nonce + 1 }))
+    };
+  }
+}
+</script>
+</body>
+</html>
